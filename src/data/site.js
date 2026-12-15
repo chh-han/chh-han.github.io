@@ -88,9 +88,10 @@ export const site = {
       authors: ['ChangHeon Han', 'Hugh Xuechen Liu', 'Ashkan Panahi', 'Kıvanç Tatar'],
       tags: ['Training Data Attribution', 'Music Generation', 'Copyright'],
       topic: 'Music',
-      selected: false,
+      selected: true,
       tldr:
         'Copyright analysis focuses on similarity, but generative models learn from training data through functional relations beyond similarity. Decomposes TDA scores into three levels of influence — global, group, and specific — and finds global- and group-level influence non-negligible across music generative models and TDA methods. Proposes the term functional dependency for these relations.',
+      cover: '/assets/images/covers/2026-preprint-functional-dependency.png',
       links: {
         Paper: 'https://arxiv.org/abs/2611.08839',
         Code: 'https://github.com/chh-han/Functional-Dependency-beyond-Similarity',
@@ -107,7 +108,7 @@ export const site = {
       authors: ['ChangHeon Han', 'Ashkan Panahi', 'Kıvanç Tatar'],
       tags: ['Training Data Attribution', 'Music Generation', 'Diagnostics'],
       topic: 'Music',
-      selected: false,
+      selected: true,
       tldr:
         'Decomposes attribution along musical aspects (five for symbolic music, three for audio) and pairs the decomposition with reliability diagnostics computed from the segment-level score matrix. On a symbolic-music model, the diagnostics rank four attribution methods identically to counterfactual-retraining ground truth.',
       links: {
@@ -127,7 +128,7 @@ export const site = {
       authors: ['SuHyun Lee', 'ChangHeon Han'],
       tags: ['Dialogue Systems', 'Preference Data', 'NLP'],
       topic: 'NLP',
-      selected: true,
+      selected: false,
       tldr:
         'Automatic, sentiment-guided framework that produces large-scale preference datasets without human annotation — improves emotional appropriateness in customer-support LLMs.',
       cover: '/assets/images/covers/2025-naacl-sentimatic.png',
@@ -165,7 +166,7 @@ export const site = {
       authors: ['ChangHeon Han', 'SuHyun Lee', 'Minsam Ko'],
       tags: ['Music Information Retrieval', 'Sequence Modeling'],
       topic: 'Music',
-      selected: true,
+      selected: false,
       tldr:
         'Predicts the track role of single-instrument sequences automatically. 87% symbolic / 84% audio accuracy — reduces manual annotation in MIR pipelines.',
       cover: '/assets/images/covers/2023-ismir-track-role.png',
