@@ -28,6 +28,7 @@ export const site = {
     tagline:
       'Studying learned cultural representation spaces in generative AI for creative domains.',
     keywords: [
+      'Training Data Attribution',
       'Multimodal Learning',
       'Signal Processing',
       'Natural Language Processing',
@@ -42,6 +43,16 @@ export const site = {
   },
 
   news: [
+    {
+      date: '2026.11',
+      kind: 'preprint',
+      body: 'New preprint: Functional Dependency beyond Similarity — hierarchical decomposition of training data attribution in music generative models.',
+    },
+    {
+      date: '2026.05',
+      kind: 'preprint',
+      body: 'New preprint: ARIA — a diagnostic framework for music training data attribution.',
+    },
     {
       date: '2026.01',
       kind: 'milestone',
@@ -66,6 +77,45 @@ export const site = {
 
   publications: [
     {
+      id: 'functional-dependency',
+      year: 2026,
+      date: '2026.11',
+      kind: 'publication',
+      title:
+        'Functional Dependency beyond Similarity: Hierarchical Decomposition of Training Data Attribution in Music Generative Models',
+      venue: 'Preprint, 2026',
+      venueShort: 'PREPRINT',
+      authors: ['ChangHeon Han', 'Hugh Xuechen Liu', 'Ashkan Panahi', 'Kıvanç Tatar'],
+      tags: ['Training Data Attribution', 'Music Generation', 'Copyright'],
+      topic: 'Music',
+      selected: false,
+      tldr:
+        'Copyright analysis focuses on similarity, but generative models learn from training data through functional relations beyond similarity. Decomposes TDA scores into three levels of influence — global, group, and specific — and finds global- and group-level influence non-negligible across music generative models and TDA methods. Proposes the term functional dependency for these relations.',
+      links: {
+        Paper: 'https://arxiv.org/abs/2611.08839',
+        Code: 'https://github.com/chh-han/Functional-Dependency-beyond-Similarity',
+      },
+    },
+    {
+      id: 'aria',
+      year: 2026,
+      date: '2026.05',
+      kind: 'publication',
+      title: 'ARIA: A Diagnostic Framework for Music Training Data Attribution',
+      venue: 'Preprint, 2026',
+      venueShort: 'PREPRINT',
+      authors: ['ChangHeon Han', 'Ashkan Panahi', 'Kıvanç Tatar'],
+      tags: ['Training Data Attribution', 'Music Generation', 'Diagnostics'],
+      topic: 'Music',
+      selected: false,
+      tldr:
+        'Decomposes attribution along musical aspects (five for symbolic music, three for audio) and pairs the decomposition with reliability diagnostics computed from the segment-level score matrix. On a symbolic-music model, the diagnostics rank four attribution methods identically to counterfactual-retraining ground truth.',
+      links: {
+        Paper: 'https://arxiv.org/abs/2605.16181',
+        Code: 'https://github.com/chh-han/tda-dx',
+      },
+    },
+    {
       id: 'sentimatic',
       year: 2025,
       date: '2025.04',
@@ -81,7 +131,7 @@ export const site = {
       tldr:
         'Automatic, sentiment-guided framework that produces large-scale preference datasets without human annotation — improves emotional appropriateness in customer-support LLMs.',
       cover: '/assets/images/covers/2025-naacl-sentimatic.png',
-      links: { Paper: 'https://aclanthology.org/2025.naacl-srw.12/', Code: 'https://github.com/chh-han/SCM-Dataset' },
+      links: { Paper: 'https://aclanthology.org/2025.naacl-srw.12/', Code: 'https://github.com/suhyun565/Sentimatic' },
     },
     {
       id: 'pskd',
@@ -425,7 +475,7 @@ export function buildResearchJsonLd(baseUrl = DEFAULT_BASE_URL) {
     url: pageUrl,
     name: 'Research — ChangHeon Han',
     description:
-      'Publications and open-source projects by ChangHeon Han in NLP, music information retrieval, and audio signal processing.',
+      'Publications and open-source projects by ChangHeon Han in training data attribution for music generative models, music information retrieval, NLP, and audio signal processing.',
     inLanguage: 'en',
     author: person,
     about: person,

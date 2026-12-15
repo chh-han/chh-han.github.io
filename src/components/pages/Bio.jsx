@@ -18,6 +18,9 @@ export default function Bio() {
     return sb - sa;
   });
 
+  const [filter, setFilter] = React.useState('ALL');
+  const shown = filter === 'ALL' ? events : events.filter((e) => e.type === filter);
+
   return (
     <div style={{ background: tokens.paper, color: tokens.ink, fontFamily: tokens.sans, minHeight: '100%' }}>
       <Nav active="Bio" />
@@ -42,10 +45,17 @@ export default function Bio() {
           <div className="side-sticky" style={{ position: 'sticky', top: 24, height: 'fit-content' }}>
             <Mono size={10} color={tokens.ink3}>FILTER</Mono>
             <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
-              {[['ALL', events.length], ['EDU', d.education.length], ['WORK', d.experience.length]].map(([k, c], i) => (
-                <div key={k} style={{ padding: '8px 10px', background: i === 0 ? tokens.ink : 'transparent', color: i === 0 ? tokens.paper : tokens.ink, fontFamily: tokens.mono, fontSize: 11, letterSpacing: '0.06em', display: 'flex', justifyContent: 'space-between' }}>
+              {[['ALL', events.length], ['EDU', d.education.length], ['WORK', d.experience.length]].map(([k, c]) => (
+                <button
+                  type="button"
+                  key={k}
+                  className="btn-reset"
+                  aria-pressed={k === filter}
+                  onClick={() => setFilter(k)}
+                  style={{ padding: '8px 10px', minHeight: 32, background: k === filter ? tokens.ink : 'transparent', color: k === filter ? tokens.paper : tokens.ink, fontFamily: tokens.mono, fontSize: 11, letterSpacing: '0.06em', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
+                >
                   <span>{k}</span><span style={{ opacity: 0.6 }}>{String(c).padStart(2, '0')}</span>
-                </div>
+                </button>
               ))}
             </div>
 
@@ -57,8 +67,8 @@ export default function Bio() {
 
           <div>
             <div style={{ borderTop: `1px solid ${tokens.rule}` }}>
-              {events.map((e, i) => (
-                <div key={i} className="row-event" style={{ display: 'grid', gridTemplateColumns: '160px 70px 1fr 160px', gap: 24, padding: '22px 0', borderBottom: `1px solid ${tokens.ruleSoft}`, alignItems: 'start' }}>
+              {shown.map((e) => (
+                <div key={`${e.type}-${e.period}-${e.label}`} className="row-event" style={{ display: 'grid', gridTemplateColumns: '160px 70px 1fr 160px', gap: 24, padding: '22px 0', borderBottom: `1px solid ${tokens.ruleSoft}`, alignItems: 'start' }}>
                   <Mono size={12} color={tokens.ink} weight={600}>{e.period}</Mono>
                   <Mono size={10} color={e.type === 'EDU' ? tokens.accent : tokens.ink2}>{e.type}</Mono>
                   <div>

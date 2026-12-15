@@ -160,15 +160,13 @@ export default function Research() {
                     ))}
                   </div>
                 </div>
-                <div>
-                  {p.cover ? (
+                {/* No placeholder when a row has no cover. The 200px track stays
+                    in the grid, so every row keeps the same text measure. */}
+                {p.cover && (
+                  <div>
                     <img src={p.cover} alt="" style={{ width: '100%', height: 120, objectFit: 'cover', border: `1px solid ${tokens.rule}`, display: 'block' }} />
-                  ) : (
-                    <div style={{ width: '100%', height: 120, border: `1px solid ${tokens.rule}`, background: tokens.paperAlt, display: 'grid', placeItems: 'center' }}>
-                      <Mono size={10} color={tokens.ink3}>NO COVER</Mono>
-                    </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             );
           })}

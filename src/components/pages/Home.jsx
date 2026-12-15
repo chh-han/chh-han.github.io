@@ -127,7 +127,7 @@ export default function Home() {
           <div>
             <Mono size={10} color={tokens.ink3}>PRIMARY</Mono>
             <Ext href={`mailto:${d.profile.email}`} style={{ display: 'table', padding: '6px 0' }}>
-              <div style={{ fontSize: 'clamp(17px, 2.6vw, 30px)', fontFamily: tokens.mono, fontWeight: 500, color: tokens.ink, letterSpacing: '-0.02em', marginTop: 6, overflowWrap: 'anywhere' }}>{d.profile.email}</div>
+              <div style={{ fontSize: 'clamp(17px, 2vw, 26px)', fontFamily: tokens.mono, fontWeight: 500, color: tokens.ink, letterSpacing: '-0.02em', marginTop: 6, overflowWrap: 'anywhere' }}>{d.profile.email}</div>
             </Ext>
           </div>
           {[
